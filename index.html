@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory: we automate repetitive, predictable tasks</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Factory main landing page. Tokens: indigo (bands), signal red (action), mist (page). Serif display, sans body at 20px, soft corners. */
+:root{--indigo:#25215A;--signal:#CF2A1E;--signal-hi:#DE3A2E;--signal-lo:#C8231A;--signal-ink:#B3221A;--signal-soft:#F8ABA6;--mist:#F6F6F8;--mist-on-indigo:#DAD9EC;--card:#FFFFFF;--ink:#17171B;--soft:#5C5C6A;--rule:#DCDCE2;--field-line:#A9A9B4;
+--display:"Young Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;--body:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:20px;line-height:1.55;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 64px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5vw,4.1rem)}
+h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+h3{font-size:1.5rem}
+.label{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--signal-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:20px 38px;border-radius:999px;font:inherit;font-weight:700;font-size:1.1rem;text-decoration:none;border:0;cursor:pointer;background:linear-gradient(180deg,var(--signal-hi),var(--signal-lo));color:#FFFFFF;box-shadow:0 14px 28px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.small{padding:12px 24px;font-size:1rem}
+:focus-visible{outline:3px solid var(--signal-soft);outline-offset:3px}
+.tagx{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--signal-ink)}
+
+.band{background:var(--indigo);color:#FFFFFF;border-radius:0 0 64px 64px;padding-bottom:190px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid rgba(248,171,166,.35)}
+.mark{font-family:var(--display);font-size:1.6rem;text-decoration:none;display:flex;gap:12px;align-items:center}
+.mark i{width:34px;height:34px;border-radius:50%;border:2px solid var(--signal-soft);display:grid;place-items:center}
+.mark i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--signal-soft)}
+.navr{display:flex;gap:24px;align-items:center}.tel{font-size:1rem;color:var(--mist-on-indigo)}.tel b,.after b{color:var(--mist)}
+.person{display:flex;gap:18px;align-items:center;margin-top:28px;padding:20px 24px;border-radius:28px;border:1px solid rgba(248,171,166,.5)}
+.person i{flex:none;width:64px;height:64px;border-radius:50%;border:1px solid var(--signal-soft);color:var(--signal-soft);display:grid;place-items:center;font:600 .75rem var(--body)}
+.person p{color:var(--mist-on-indigo);font-size:1.05rem}.person b{color:var(--mist)}.person p>b:first-child{display:block}
+.opener{padding:88px 0 0;max-width:900px}
+.opener .label{color:var(--signal-soft)}
+.opener h1{margin:22px 0 26px}
+.opener p.lede{font-size:1.35rem;color:var(--mist-on-indigo);max-width:32em;margin-bottom:40px}
+.opener .after{display:inline-block;margin-left:22px;color:var(--mist-on-indigo);font-size:1rem}
+
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:-130px;position:relative}
+.answer{background:var(--card);border-radius:36px;padding:36px;border:1px solid var(--rule);box-shadow:0 30px 50px -30px rgba(37,33,90,.45)}
+.answer .fig{font-family:var(--display);font-size:2.5rem;line-height:1.1;color:var(--indigo);margin:18px 0 8px}
+.answer .fig small{display:block;font-size:1.25rem;color:var(--soft);margin-top:4px}
+.answer p{color:var(--soft);font-size:1.05rem}
+.answer .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+section{padding:112px 0 0}
+.head{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:baseline;padding-bottom:28px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.rows{list-style:none;padding:0;counter-reset:s}
+.rows li{counter-increment:s;display:grid;grid-template-columns:1fr 2fr;gap:48px;padding:30px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.rows h3::before{content:counter(s);display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--indigo);color:var(--signal-soft);font-size:1.25rem;margin-right:18px;vertical-align:middle}
+.rows p{color:var(--soft);max-width:34em}
+
+.cols{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--rule);border-radius:36px;margin-top:36px;overflow:hidden}
+.cols div{padding:36px 32px}
+.cols div+div{border-left:1px solid var(--rule)}
+.cols ul{list-style:none;padding:0;margin-top:16px;display:grid;gap:10px;color:var(--soft)}
+.cols h3{color:var(--indigo)}
+
+.lead{font-size:1.3rem;margin-top:32px;max-width:34em}
+.shapes{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--rule);border-radius:36px;margin-top:32px;overflow:hidden}
+.shapes>div{padding:32px 36px;border-bottom:1px solid var(--rule)}
+.shapes>div:nth-child(odd){border-right:1px solid var(--rule)}
+.shapes>div:nth-last-child(-n+2){border-bottom:0}
+.shapes h3{color:var(--indigo);margin-bottom:8px}
+.shapes p{color:var(--soft)}
+.shapes .ex{margin-top:12px;color:var(--ink);font-size:.95em}
+.shapes .ex .tagx{margin-right:6px}
+.shapes .close{background:var(--indigo);display:grid;align-items:center}
+.shapes .close p{font-family:var(--display);font-size:1.7rem;line-height:1.2;color:var(--mist)}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.use{background:var(--card);border:1px solid var(--rule);border-radius:32px;padding:32px}
+.use h3{color:var(--indigo)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.chips span{font-size:.82rem;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--mist);border:1px solid var(--rule);color:var(--indigo)}
+.use ul{list-style:none;padding:0;display:grid;gap:10px;color:var(--soft)}
+.use li{padding-left:24px;position:relative}
+.use li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--signal)}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.case{background:var(--card);border:1px solid var(--rule);border-radius:36px;padding:40px}
+.case h3{font-size:1.65rem;margin:18px 0 6px;color:var(--indigo)}
+.case dt{font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--signal-ink);padding-top:18px;margin-top:18px;border-top:1px solid var(--rule)}
+.case dd{margin:6px 0 0;color:var(--soft)}
+.fignote{margin-top:22px;font-size:.95rem;color:var(--soft)}
+.report{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.report>div>p{color:var(--soft);margin-top:20px;max-width:26em}
+.rcard{background:var(--indigo);color:var(--mist);border-radius:40px;padding:44px;box-shadow:0 40px 60px -36px rgba(37,33,90,.7)}
+.rcard .tagx{border-color:rgba(248,171,166,.6);color:var(--signal-soft)}
+.rcard header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:26px;border-bottom:1px solid rgba(248,171,166,.35)}
+.rcard .name{font-family:var(--display);font-size:1.5rem;margin-top:14px}
+.rcard .sub{color:var(--mist-on-indigo);font-size:1rem}
+.rcard .big{white-space:nowrap;flex:none;font-family:var(--display);font-size:4.4rem;line-height:.95;color:var(--signal-soft);text-align:right}
+.rcard .big small{font-size:.4em}
+.bar{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin-top:24px}
+.bar small{display:block;font-size:.85em;color:var(--mist-on-indigo)}
+.bar i{grid-column:1/-1;display:block;height:14px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,var(--signal-soft),var(--signal-hi))}
+
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.qa div{background:var(--card);border:1px solid var(--rule);border-radius:32px;padding:34px}
+.qa p{color:var(--soft);margin-top:10px}
+
+.call{margin-top:112px;background:var(--indigo);color:#FFFFFF;border-radius:64px 64px 0 0;padding:104px 0 96px}
+.call .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.call .label{color:var(--signal-soft)}
+.call h2{margin:18px 0 20px}
+.call .intro{color:var(--mist-on-indigo)}
+.call ol{margin-top:32px;padding:0;list-style:none;counter-reset:c;display:grid;gap:18px;color:var(--mist-on-indigo)}
+.call ol li{counter-increment:c;padding-left:56px;position:relative}
+.call ol li::before{content:counter(c);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--signal-soft);color:var(--signal-soft);display:grid;place-items:center;font-family:var(--display)}
+form{background:var(--card);color:var(--ink);border-radius:40px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:22px;box-shadow:0 40px 70px -40px #000}
+.full{grid-column:1/-1}
+label,legend{display:grid;gap:8px;font-weight:700;font-size:1.05rem}
+fieldset{border:0;padding:0}
+legend{margin-bottom:10px;padding:0}
+input,select,textarea{font:inherit;font-weight:400;padding:16px 20px;border-radius:18px;border:1.5px solid var(--field-line);background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(248,171,166,.45)}
+input.phone{font-size:1.5rem;padding:20px 24px;border-radius:22px;border-color:var(--indigo)}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.times label{display:block;position:relative;font-weight:600}
+.times input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.times span{display:block;text-align:center;padding:16px 8px;border-radius:999px;border:1.5px solid var(--field-line);background:#fff}
+.times input:checked+span{background:var(--indigo);color:var(--mist);border-color:var(--indigo)}
+.times input:focus-visible+span{outline:3px solid var(--signal-soft);outline-offset:2px}
+.hr{height:1px;background:var(--rule)}
+.opt{font-weight:400;color:var(--soft);font-size:.95rem}
+form .btn{width:100%}
+.fine{font-size:.95rem;color:var(--soft);text-align:center}
+footer{background:var(--indigo);color:var(--mist-on-indigo);padding:0 0 56px;font-size:.95rem}
+footer .wrap{border-top:1px solid rgba(248,171,166,.35);padding-top:32px;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:center}
+footer p{max-width:620px}
+footer .note{flex-basis:100%;max-width:none;font-size:.78rem;opacity:.8}
+footer .mark{color:var(--mist)}
+@media(max-width:900px){
+ .answers,.cols,.qa,.report,.call .wrap,.uses,.cases{grid-template-columns:1fr}
+ .head,.rows li{grid-template-columns:1fr;gap:12px}
+ .shapes{grid-template-columns:1fr}.shapes>div:nth-child(odd){border-right:0}.shapes>div:nth-last-child(2){border-bottom:1px solid var(--rule)}.shapes>div{padding:28px}
+ .report{gap:36px}
+}
+@media(max-width:620px){
+ body{font-size:19px}
+ .wrap{width:calc(100% - 40px)}
+ .band{border-radius:0 0 40px 40px;padding-bottom:170px}
+ .nav .btn{padding:10px 16px;font-size:.9rem}
+ .tel{display:none}
+ .opener{padding-top:56px}
+ .opener .btn{width:100%}
+ .opener .after{margin:18px 0 0;display:block;text-align:center}
+ section{padding-top:80px}
+ .answer,.rcard,form,.qa div,.use,.case{padding:28px;border-radius:30px}
+ .rcard header{flex-direction:column;align-items:flex-start}
+ .rcard .big{text-align:left}
+ .call{border-radius:40px 40px 0 0;padding:72px 0 64px;margin-top:80px}
+ form{grid-template-columns:1fr}
+ .times{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="band" id="top"><div class="wrap">
+  <header class="nav">
+    <a class="mark" href="#top" aria-label="Factory, placeholder wordmark"><i></i>Factory</a>
+    <span class="navr"><a class="btn small" href="mailto:hello@super-intelligence.au?subject=Free%20work%20audit">Book a free audit</a></span>
+  </header>
+  <div class="opener">
+    <p class="label">For owners and executives of small and mid-sized businesses</p>
+    <h1>We automate your repetitive, predictable tasks and report the hours saved each month.</h1>
+    <p class="lede">We study how your team works. You approve each change. We run it and support it.</p>
+    <a class="btn" href="mailto:hello@super-intelligence.au?subject=Free%20work%20audit">Book a free audit</a>
+  </div>
+</div></div>
+
+<main>
+<div class="wrap answers" aria-label="Time, cost and start date">
+  <div class="answer"><div class="top"><span class="label">Time back</span><span class="tagx">Example</span></div>
+    <p class="fig">8 hours a week</p><p>Example: a 12-person office. "Read and sort" handles 140 incoming requests a week. That took 14 hours a month by hand. A named person checks each batch.</p></div>
+  <div class="answer"><div class="top"><span class="label">Cost</span><span class="tagx">Indicative</span></div>
+    <p class="fig">$300 to $900<small>per FTE, per month</small></p><p>Setup is $2,000 to $6,000 per FTE, paid once.</p><p>The audit is free. No lock-in.</p><p><small>AUD. One FTE is one full-time staff member.</small></p></div>
+  <div class="answer"><div class="top"><span class="label">Live in</span><span class="tagx">Indicative</span></div>
+    <p class="fig">1 to 4 weeks</p><p>Counted from the day you approve the first automation.</p></div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="head"><p class="label">How it works</p><h2>Four steps. The first two are the free work audit.</h2></div>
+  <ol class="rows">
+    <li><h3>Record</h3><p>After notice to staff, we read the work mailboxes and folders you name. We also hold short interviews.</p></li>
+    <li><h3>Rank</h3><p>You get a list of repeated tasks, sorted by the hours each one takes.</p></li>
+    <li><h3>Approve</h3><p>Each automation comes to you as one card. We build nothing until you approve it.</p></li>
+    <li><h3>Measure</h3><p>Each month you get a one-page report of the hours saved.</p></li>
+  </ol>
+</div></section>
+
+<section id="what"><div class="wrap">
+  <div class="head"><p class="label">What we automate</p><h2>Seven kinds of repeated task</h2></div>
+  <p class="lead">If a task arrives the same way, follows the same steps and ends the same way, we can automate it.</p>
+  <div class="shapes">
+    <div><h3>Read and sort</h3><p>Incoming email, forms and files are read and sent to the right place or person.</p><p class="ex"><span class="tagx">Example</span> A supplier invoice goes to accounts. A job enquiry goes to the scheduler.</p></div>
+    <div><h3>Pull out and enter</h3><p>Details are taken from an email, PDF or form and entered into your system.</p><p class="ex"><span class="tagx">Example</span> The customer name, address and order number from a PDF order go into your job system.</p></div>
+    <div><h3>Check and match</h3><p>Two sources are compared and the differences are flagged. An invoice and its order. A timesheet and the roster.</p><p class="ex"><span class="tagx">Example</span> An invoice total that differs from its order is flagged for accounts.</p></div>
+    <div><h3>Reply and confirm</h3><p>Standard answers, acknowledgements and quotes go out from your own templates.</p><p class="ex"><span class="tagx">Example</span> A new enquiry gets your standard acknowledgement.</p></div>
+    <div><h3>Chase and remind</h3><p>Missing details and overdue items are followed up on a schedule.</p><p class="ex"><span class="tagx">Example</span> A staff member with a missing timesheet gets a reminder on Friday morning.</p></div>
+    <div><h3>Compile and report</h3><p>Figures from several systems become one weekly summary.</p><p class="ex"><span class="tagx">Example</span> Sales, completed jobs and overdue invoices arrive in one email each Monday.</p></div>
+    <div><h3>Hand over</h3><p>A case moves to the next system or person with everything they need.</p><p class="ex"><span class="tagx">Example</span> An approved quote becomes a job in the scheduling system, with the customer's details attached.</p></div>
+    <div class="close"><p>Anything unusual comes to a person first.</p></div>
+  </div>
+</div></section>
+
+<section id="uses"><div class="wrap">
+  <div class="head"><p class="label">Use cases</p><h2>Six areas of work where these tasks appear</h2></div>
+  <div class="uses">
+    <div class="use"><h3>Enquiries and leads</h3><p class="chips"><span>Read and sort</span><span>Reply and confirm</span><span>Hand over</span></p><ul><li>Each new enquiry is read and tagged by what it asks for.</li><li>The sender gets your standard first reply.</li><li>The enquiry goes to the right person with the details filled in.</li></ul></div>
+    <div class="use"><h3>Email follow-ups</h3><p class="chips"><span>Chase and remind</span><span>Reply and confirm</span></p><ul><li>A quote with no answer gets a follow-up on your schedule.</li><li>Customers are asked for the details that are still missing.</li><li>A reply that needs judgement goes to a person.</li></ul></div>
+    <div class="use"><h3>Bookings and orders</h3><p class="chips"><span>Pull out and enter</span><span>Check and match</span><span>Reply and confirm</span></p><ul><li>Booking and order details are entered into your system.</li><li>Each one is checked against the calendar or the stock list.</li><li>The customer gets a confirmation from your template.</li></ul></div>
+    <div class="use"><h3>Documents, quotes and invoices</h3><p class="chips"><span>Pull out and enter</span><span>Check and match</span><span>Hand over</span></p><ul><li>Details are pulled from incoming documents.</li><li>Standard quotes and invoices are drafted from your templates.</li><li>Totals are checked against the order.</li><li>A person approves each document before it goes out.</li></ul></div>
+    <div class="use"><h3>Internal admin</h3><p class="chips"><span>Read and sort</span><span>Chase and remind</span><span>Hand over</span></p><ul><li>Staff requests go to the person who handles them.</li><li>Missing forms and approvals are chased.</li><li>New-starter paperwork is collected and filed.</li></ul></div>
+    <div class="use"><h3>Reporting and tasks</h3><p class="chips"><span>Compile and report</span><span>Chase and remind</span></p><ul><li>Figures from several systems go into one weekly summary.</li><li>Recurring tasks are opened on schedule.</li><li>Overdue tasks are listed for their owners.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <div class="head"><p class="label">Worked examples</p><h2>Two examples: one from mail, one from screen recordings</h2></div>
+  <div class="cases">
+    <div class="case"><span class="tagx">Illustration, details invented</span><h3>A services business with one shared inbox</h3><dl><dt>What comes in</dt><dd>About 200 emails a week arrive in one shared inbox. Most are one of five kinds of request. Staff read each one, reply from memory and open a task by hand.</dd><dt>What we record</dt><dd>The shared inbox and its folders, after notice to staff. We also hold short interviews.</dd><dt>What is automated</dt><dd>Each email is read and sorted by kind. A reply is drafted from the firm's own templates. A task is opened for the right person.</dd><dt>What still goes to a person</dt><dd>Every drafted reply, until the owner approves that kind of reply to go out by itself. Any email the system cannot place also goes to a person.</dd></dl><p class="fignote">All figures are examples.</p></div>
+    <div class="case"><span class="tagx">Illustration, details invented</span><h3>A team that does the same screen task every day</h3><dl><dt>What comes in</dt><dd>About 40 requests a day arrive as forms. For each one, a person copies the details into a second system and builds a standard document.</dd><dt>What we record</dt><dd>Screen recordings of the task for 2 weeks, with each person's consent.</dd><dt>What is automated</dt><dd>The details are pulled from the form and entered. The standard document is drafted. A request with missing details gets a reminder.</dd><dt>What still goes to a person</dt><dd>A named person reads every document and sends it. The system prepares drafts and sends nothing by itself.</dd></dl><p class="fignote">All figures are examples.</p></div>
+  </div>
+</div></section>
+
+<section id="report"><div class="wrap report">
+  <div><p class="label">The monthly report</p><h2 style="margin-top:18px">One page. Hours saved, by task.</h2>
+    <p>We time each task by hand during the recording. We count each run of the automation. The report multiplies the two.</p>
+    <p>The figures on this card are an example. They are not a client result.</p></div>
+  <div class="rcard">
+    <header><div><span class="tagx">Example</span><p class="name">Hours-saved report</p><p class="sub">Example business, 12 staff, one month. All figures are examples.</p></div>
+      <p class="big">35<small> h</small></p></header>
+    <div class="bar" style="--w:100%"><span>Read and sort <small>140 incoming requests a week</small></span><b>14 h</b><i></i></div>
+    <div class="bar" style="--w:79%"><span>Pull out and enter <small>90 forms a week</small></span><b>11 h</b><i></i></div>
+    <div class="bar" style="--w:43%"><span>Chase and remind <small>35 follow-ups a week</small></span><b>6 h</b><i></i></div>
+    <div class="bar" style="--w:29%"><span>Compile and report <small>1 weekly summary</small></span><b>4 h</b><i></i></div>
+  </div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <div class="head"><p class="label">Questions</p><h2>Notice, personal details and contract</h2></div>
+  <div class="qa">
+    <div><h3>What are staff told?</h3><p>Staff are told before we read any work mailbox the manager names. Figures about one named person are shown only with that person's consent.</p></div>
+    <div><h3>Where is the raw capture stored?</h3><p>On our own secured infrastructure, under a data-processing agreement with you. It is kept only as long as the agreement says, then deleted.</p></div>
+    <div><h3>What happens to personal details?</h3><p>Personal details are filtered out before any text is sent to an AI model. That covers names, addresses, card, tax file, Medicare and bank numbers, passwords and health details. Anything the filter is unsure of is held back for a person to check.</p></div>
+    <div><h3>Is the first look free, and is there a lock-in?</h3><p>The work audit is free. You pay only if you approve an automation. Monthly support runs month to month. You can cancel any time.</p></div>
+    <div><h3>What happens to anything unusual?</h3><p>It goes to a person. A named person on your team approves it before anything is done.</p></div>
+    <div><h3>Who sees the results?</h3><p>The manager signs in to see each approval card and the monthly report.</p></div>
+  </div>
+</div></section>
+
+<div class="call" id="call"><div class="wrap">
+  <div>
+    <p class="label">Next step</p>
+    <h2>Book a free audit</h2>
+    <p class="intro">Send us an email. We reply to arrange it.</p>
+        <ol><li>We ask which admin tasks take the most time.</li><li>We explain the free work audit.</li><li>You decide whether to go ahead.</li></ol>
+  </div>
+  <div><a class="btn" href="mailto:hello@super-intelligence.au?subject=Free%20work%20audit">Book a free audit</a><p class="intro">Email hello@super-intelligence.au and we reply to arrange it.</p></div>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <a class="mark" href="#top"><i></i>Factory</a>
+  <p>Factory is a working name and the wordmark is a placeholder. Every figure on this page is an example or an indicative range.</p>
+</div></footer>
+</body>
+</html>
